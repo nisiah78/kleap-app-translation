@@ -1,0 +1,53 @@
+services:
+  php:
+    container_name: trad-kleap-php
+    image: netsuo/php
+    build:
+      context: ./.kleap-cli/containers/php/8.2
+    environment:
+      PHP_IDE_CONFIG: 'serverName=docker'
+    volumes:
+      - ./:/var/www:rw
+      - ~/.ssh/:/home/www-data/.ssh/:rw
+    networks:
+      - kleap-global
+      - default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  http:
+    container_name: trad-kleap-http
+    build:
+      context: ./.kleap-cli/containers/http
+    environment:
+      - VIRTUAL_HOST=kleap-backend.local
+      - DOCUMENT_ROOT=/var/www/public
+    depends_on:
+      - php
+    expose:
+      - 80
+      - 443
+    volumes:
+      - ./:/var/www/:ro
+    networks:
+      - kleap-proxy
+      - default
+
+  redis:
+    build:
+      context: ./.kleap-cli/containers/redis
+      dockerfile: Dockerfile
+    container_name: trad-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    networks:
+      - kleap-proxy
+      - default
+
+networks:
+  kleap-global:
+    external: true
+    enable_ipv6: false
+  kleap-proxy:
+    external: true
+    enable_ipv6: false
+

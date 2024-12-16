@@ -1,0 +1,4 @@
+<div class="w-full" {{ stimulus_controller('fishbone-cms--ace', {
+    readonly: true,
+    language: row.type in ['CONTACT', 'SMEDIA'] ? 'json' : 'html',
+}) }}><div class="w-full" {{ stimulus_target('fishbone-cms--ace', 'editor') }} >{{ attribute(row, column.name) }}</div></div>

@@ -1,0 +1,39 @@
+
+
+$flag-icon-css-path: '~flag-icons/flags/' !default;
+$flag-icon-rect-path: '/4x3' !default;
+$flag-icon-square-path: '/1x1' !default;
+
+$include: ['ch', 'gb', 'it', 'de', 'fr', 'es'];
+
+.flag-icon-background {
+  background-size: contain;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+
+.flag-icon {
+  @extend .flag-icon-background;
+  position: relative;
+  display: inline-block;
+  width: calc(4 / 3) * 1em;
+  line-height: 1em;
+  &:before {
+    content: '\00a0';
+  }
+  &.flag-icon-squared {
+    width: 1em;
+  }
+}
+
+.flag-icon-en {
+  background-image: url(#{$flag-icon-css-path}#{$flag-icon-rect-path}/gb.svg);
+}
+
+@mixin flag-icon($country) {
+  .flag-icon-#{$country} {
+    background-image: url(#{$flag-icon-css-path}#{$flag-icon-rect-path}/#{$country}.svg);
+  }
+}
+
+@import "~flag-icons/sass/flag-icons-list";

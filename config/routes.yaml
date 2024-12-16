@@ -1,0 +1,17 @@
+api_login_check:
+  path: /api/login/credentials
+
+api_login_google:
+  path: /api/login/google
+
+api_refresh_token:
+  path: /api/token/refresh
+
+api_token_invalidate:
+  path: /api/token/invalidate
+
+controllers:
+  resource:
+    path: ../src/Controller/
+    namespace: App\Controller
+  type: attribute

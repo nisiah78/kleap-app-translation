@@ -1,0 +1,18 @@
+/****** PLACE YOUR CUSTOM STYLES HERE ******/
+
+footer li img {
+    max-height: 100px;
+}
+
+.bg-dark a  {
+    color: #aaaaaa;
+}
+
+.bg-dark a:hover  {
+    color: #333347;
+}
+
+p.lead {
+    font-size: 15px;
+    line-height: 25px;
+}

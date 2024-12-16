@@ -1,0 +1,22 @@
+{{ form_errors(form) }}
+{% for key, item in form[field] %}
+    <div class="flex mt-3">
+        <div class="w-full">
+            {{ form_widget(item, {attr: {class: 'flex flex-row gap-3'~(loop.index > 1 ? ' hide-label' : '')}}) }}
+        </div>
+        <div class="ml-3 flex items-end">
+            <button class="btn-danger w-full  {{ loop.index == 1 ? 'h-11' : 'h-full' }}"
+                    data-action="live#action"
+                    data-action-name="remove{{ field|u.title }}(index={{ key }})"
+                    type="button"
+            ><i class="fa-solid fa-remove"></i></button>
+        </div>
+    </div>
+{% endfor %}
+<button class="btn-primary w-full mt-3" data-action="live#action" data-action-name="add{{ field|u.title }}"
+        type="button">
+    <i class="fa-solid fa-user-plus px-3"></i>
+</button>
+
+{# avoid an extra label for this field #}
+{% do form[field].setRendered %}

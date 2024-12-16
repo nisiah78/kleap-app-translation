@@ -1,0 +1,56 @@
+<span {{ stimulus_controller('confirm', {
+    url: url,
+    method: method,
+    removeElementAfterAction: removeElementAfterAction,
+    reloadPageAfterSubmit: reloadPageAfterSubmit
+}) }}>
+    <button class="{{ buttonClass }}" type="button"
+            {{ stimulus_action('confirm', 'show', 'click' ) }}
+            {{ stimulus_target('confirm', 'button') }}
+    >
+        {{ buttonText|raw }}
+    </button>
+
+    <div tabindex="-1"
+         class="fixed hidden top-0 left-0 right-0 z-50 p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full justify-center items-center flex"
+            {{ stimulus_target('confirm', 'dialog') }}>
+    <div class="relative w-full max-w-2xl max-h-full mx-auto">
+        <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+            <button type="button"
+                                {{ stimulus_action('confirm', 'hide', 'click' ) }}
+                    class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
+                     xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd"
+                                                              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                                              clip-rule="evenodd"></path></svg>
+                <span class="sr-only">Close modal</span>
+            </button>
+            <div class="p-6 text-center">
+                <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-500 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="{{ icon }}"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg font-medium leading-6 dark:text-white" id="modal-title">{{ title }}</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-300">{{ msg }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10 sm:mt-4 sm:flex sm:flex-row-reverse">
+                        <button type="button"
+                                {{ stimulus_action('confirm', 'confirm', 'click' ) }}
+                                class="inline-flex w-full justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:ml-3 sm:w-auto sm:text-sm">
+                            {{ okText }}
+                        </button>
+                        <button type="button"
+                                {{ stimulus_action('confirm', 'hide', 'click' ) }}
+                                class="mt-3 inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-base font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:mt-0 sm:w-auto sm:text-sm">
+                            {{ cancelText }}
+                        </button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+</span>

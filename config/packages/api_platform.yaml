@@ -1,0 +1,44 @@
+api_platform:
+  title: 'Kleap API'
+  version: 1.0.0
+  show_webby: false
+  defaults:
+    pagination_client_enabled: true
+    pagination_enabled: true
+  collection:
+    pagination:
+      items_per_page_parameter_name: itemsPerPage # Default value
+  mapping:
+    paths:
+      - '%kernel.project_dir%/src/Entity'
+      - '%kernel.project_dir%/src/ApiResource'
+  swagger:
+    api_keys:
+      JWT:
+        name: Authorization
+        type: header
+  exception_to_status:
+    Auth0\SDK\Exception\InvalidTokenException: 401
+    # The 4 following handlers are registered by default, keep those lines to prevent unexpected side effects
+    Symfony\Component\Serializer\Exception\ExceptionInterface: 400 # Use a raw status code (recommended)
+    ApiPlatform\Exception\InvalidArgumentException: !php/const Symfony\Component\HttpFoundation\Response::HTTP_BAD_REQUEST
+    ApiPlatform\Exception\FilterValidationException: 400
+    Doctrine\ORM\OptimisticLockException: 409
+    Doctrine\ORM\Exception\MissingIdentifierField: 400
+    Doctrine\ORM\Exception\EntityMissingAssignedId: 400
+    Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException: 429
+
+    # Validation exception
+    ApiPlatform\Validator\Exception\ValidationException: !php/const Symfony\Component\HttpFoundation\Response::HTTP_UNPROCESSABLE_ENTITY
+
+    # Custom exception mapping
+    App\Exception\WorkspaceNotFoundException: 404
+    App\Exception\ForbiddenAccessException: 403
+    App\Exception\UnauthorizedException: 401
+    App\Exception\NonValidParamException: 400
+
+  formats:
+    jsonld: [ 'application/ld+json' ]
+    json: [ 'application/json' ]
+    csv: [ 'text/csv' ]
+    html: [ 'text/html' ]

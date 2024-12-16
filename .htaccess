@@ -1,0 +1,13 @@
+Order Deny,Allow
+Deny from 35\.180\.252\.79
+Deny from 35\.180\.30\.49
+Deny from 35\.181\.169\.213
+Deny from 35\.180\.58\.44
+Deny from 35\.180\.30\.49
+Deny from 35\.180\.28\.178
+Deny from 13\.38\.12\.165
+Deny from 51\.44\.161\.210
+Deny from 13\.38\.12\.77
+Deny from 13\.38\.99\.74
+###CUSTOM RULES###
+Allow from all

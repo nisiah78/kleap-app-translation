@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+$fa-font-path: '~@fortawesome/fontawesome-pro/webfonts';
+
+@import "~@fortawesome/fontawesome-pro/scss/solid";
+@import "~@fortawesome/fontawesome-pro/scss/fontawesome";
+@import "flag-icons";
+
+@import "buttons";
+@import "badges";
+@import "components";
+@import "lib-components";
+
+body {
+    background-color: lightgray;
+}
+
+h4 {
+    @apply text-xl font-bold dark:text-white mt-1 mb-1 pb-1 border-b dark:border-gray-800;
+}
+
+div.hide-label label {
+    display: none;
+}

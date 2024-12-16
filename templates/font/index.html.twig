@@ -1,0 +1,28 @@
+{% extends 'index.html.twig' %}
+
+{% block title %}Fonts{% endblock %}
+
+{% block content %}
+    <section class="bg-gray-50 dark:bg-gray-900 py-3 sm:py-5">
+        <div class="relative overflow-hidden bg-white shadow-md dark:bg-gray-800 sm:rounded-lg">
+            <div class="px-4 divide-y dark:divide-gray-700">
+                <div class="flex flex-col items-stretch justify-between py-4 space-y-3 md:flex-row md:items-center md:space-y-0">
+                    <div class="inline-flex flex-col rounded-md shadow-sm md:flex-row space-x-2" role="group">
+                    <a href="{{ path('app_font_google_api') }}"
+                       class="flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
+                        <i class="fa-solid fa-plus mr-1"></i>
+                        Add from Google fonts Apis
+                    </a>
+                    <a href="{{ path('app_font_index') }}"
+                       class="flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
+                        <i class="fa-solid fa-plus mr-1"></i>
+                        Add a font
+                    </a></div>
+                </div>
+            </div>
+            <div class="overflow-x-auto pb-3">
+                {{ component('table', {table: table,page:page, indexPath : 'app_font_index' }) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

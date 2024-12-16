@@ -1,0 +1,57 @@
+<div {{ attributes }}>
+    {% set results = this.results %}
+    {% if results|length > 0 and results|length > this.limit %}
+        {% include 'components/table/pagination.html.twig' %}
+    {% endif %}
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+            {% for name, column in this.columns %}
+                <th class="text-{{ column.align }} py-4 pl-4 pr-3">{{ column.label|trans }}</th>
+            {% endfor %}
+            <th class="text-center relative whitespace-nowrap py-3.5 pl-3 pr-4 sm:pr-6"></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% if results|length > 0 %}
+            {% for row in results %}
+                <tr class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600">
+                    {% for column in this.columns %}
+                        <td class="text-{{ column.align }} px-4 py-2">{% include column.template %}</td>
+                    {% endfor %}
+
+                    <td class="px-4 py-2 font-medium text-gray-900 whitespace-nowrap dark:text-white w-0">
+                        {% for action in this.table.actions %}
+                            {% if is_granted(action.role) %}
+                                {% set url = this.getActionUrl(action, row) %}
+                                {% if action.confirm %}
+                                    {{ component('confirm', {
+                                        buttonClass: 'px-2 py-2',
+                                        buttonText: '<i class="' ~ action.icon ~ ' text-red-500 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white rounded-lg"></i>',
+                                        title: action.label,
+                                        msg: "Etes-vous sûr de vouloir supprimer ce contenu ? Cette action est irréversible.",
+                                        url: url
+                                    }) }}
+                                {% else %}
+                                    <a href="{{ url }}"
+                                       class="px-2 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white rounded-lg">
+                                        <i class="{{ action.icon }}"></i>
+                                    </a>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="100"
+                    class="relative whitespace-nowrap p-3 text-center text-sm sm:text-base font-medium">{{ 'table.no_results'|trans }}</td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+    {% if results|length > 0 and results|length > this.limit %}
+        {% include 'components/table/pagination.html.twig' %}
+    {% endif %}
+</div>

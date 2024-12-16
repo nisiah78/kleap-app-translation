@@ -1,0 +1,79 @@
+parameters:
+  app.supported_locales: 'en|fr'
+  app.uploads_directory: '%kernel.project_dir%/public/uploads'
+  app.env: '%env(resolve:APP_ENV)%'
+  openai.token: '%env(resolve:OPENAI_API_KEY)%'
+  unsplash.token: '%env(resolve:UNSPLASH_API_KEY)%'
+  auth0.domain: '%env(resolve:AUTH0_DOMAIN)%'
+  auth0.clientId: '%env(resolve:AUTH0_CLIENT_ID)%'
+  auth0.clientSecret: '%env(resolve:AUTH0_CLIENT_SECRET)%'
+  auth0.cookieSecret: '%env(resolve:AUTH0_COOKIE_SECRET)%'
+  stripe.api_key: '%env(resolve:STRIPE_KEY)%'
+  stripe.secret_key: '%env(resolve:STRIPE_SECRET)%'
+  backblaze.endpoint: '%env(resolve:BACKBLAZE_ENDPOINT)%'
+  backblaze.bucket_name: '%env(resolve:BACKBLAZE_BUCKET_NAME)%'
+  backblaze.account_id: '%env(resolve:BACKBLAZE_ACCOUNT_ID)%'
+  backblaze.master_key: '%env(resolve:BACKBLAZE_MASTER_KEY)%'
+  mercure.host: '%env(resolve:MERCURE_HUB_HOST)%'
+  umami.username: '%env(resolve:UMAMI_USERNAME)%'
+  umami.password: '%env(resolve:UMAMI_PASSWORD)%'
+  kleap.locales: [ 'fr', 'en' ]
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    bind:
+      $appEnv: '%app.env%'
+      $projectDir: '%kernel.project_dir%'
+      $openAiApiKey: '%openai.token%'
+      $auth0Domain: '%auth0.domain%'
+      $auth0ClientId: '%auth0.clientId%'
+      $auth0ClientSecret: '%auth0.clientSecret%'
+      $auth0CookieSecret: '%auth0.cookieSecret%'
+      $unsplashApiKey: '%unsplash.token%'
+      $supportedLocales: '%app.supported_locales%'
+      $stripeApiKey: '%stripe.api_key%'
+      $stripeSecretKey: '%stripe.secret_key%'
+      $backBlazeEndpoint: '%backblaze.endpoint%'
+      $backBlazeBucketName: '%backblaze.bucket_name%'
+      $backBlazeAccountId: '%backblaze.account_id%'
+      $backBlazeMasterKey: '%backblaze.master_key%'
+      $mercureHost: '%mercure.host%'
+      $umamiUsername: '%umami.username%'
+      $umamiPassword: '%umami.password%'
+      $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
+      $removeProcessor: '@api_platform.doctrine.orm.state.remove_processor'
+      $security: '@security.helper'
+      $phpPath: '%env(resolve:PROJECT_PHP_INI)%'
+      $postmarkappApiToken: '%env(resolve:POSTMARK_APP_API_TOKEN)%'
+      $postmarkappSignature: '%env(resolve:POSTMARK_SIGNATURE)%'
+      $appFront: '%env(resolve:APP_FRONT)%'
+      $replicateToken: '%env(resolve:REPLICATE_TOKEN)%'
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+
+  App\EventSubscriber\LocaleSubscriber:
+    arguments: [ '%kernel.default_locale%' ]
+
+  App\Form\Type\ChoiceTypeExtension:
+    tags:
+      - { name: form.type_extension, priority: -10 }
+
+  App\EventSubscriber\ResizePolyFormListener:
+    autowire: false
+
+  Monolog\Processor\PsrLogMessageProcessor:
+    tags: { name: monolog.processor, handler: sentry }
+
+  gedmo.listener.softdeleteable:
+    class: Gedmo\SoftDeleteable\SoftDeleteableListener
+    tags:
+      - { name: doctrine.event_subscriber, connection: default }
+    calls:
+      - [ setAnnotationReader, [ '@annotation_reader' ] ]

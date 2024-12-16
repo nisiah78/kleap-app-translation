@@ -1,0 +1,52 @@
+
+.btn-default {
+  @apply bg-gray-500 text-gray-200 hover:bg-gray-700 focus:ring-gray-500 inline-flex items-center rounded-md border border-transparent px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-light {
+  @apply bg-gray-300 text-gray-600 hover:bg-gray-400 focus:ring-gray-300 inline-flex items-center rounded-md border border-transparent px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-primary {
+  @apply text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-secondary {
+  @apply bg-indigo-300 text-indigo-600 hover:bg-indigo-400 focus:ring-indigo-300 justify-center inline-flex items-center rounded-md border border-transparent px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-danger {
+  @apply bg-red-500 text-red-200 hover:bg-red-700 focus:ring-red-500 justify-center inline-flex items-center rounded-md border border-transparent px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-success {
+  @apply bg-green-500 text-green-200 hover:bg-green-700 focus:ring-green-500 justify-center inline-flex items-center rounded-md border border-transparent px-2 py-1 sm:px-4 sm:py-2 text-sm sm:text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+
+  &.btn-sm {
+    @apply px-1 py-1
+  }
+}
+
+.btn-collection-delete {
+  @apply h-full ml-2 p-2 sm:ml-4 rounded-md inline-flex items-center border border-dashed border-red-200 bg-red-50 text-red-300 shadow-sm hover:bg-red-200 focus:outline-none;
+}

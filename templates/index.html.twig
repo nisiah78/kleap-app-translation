@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    {% include '_partials/header.html.twig' %}
+
+    <main class="dark:bg-gray-900 flex-1 p-4 space-y-4">
+        <h2 class="text-4xl font-extrabold dark:text-white mt-3 mb-3 pb-3 lg:mt-3 lg:pb-6 lg:mb-6 border-b dark:border-gray-800">{% block title %}{% endblock %}</h2>
+        {% block content %}
+        {% endblock content %}
+    </main>
+{% endblock %}

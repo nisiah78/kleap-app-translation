@@ -1,0 +1,198 @@
+{% use '@Flowbite/form/default.html.twig' %}
+<!-- w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 dark:bg-gray-700 dark:border-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600  -->
+{% block class_select -%}
+    text-gray-900 bg-gray-50 rounded-lg text-sm block w-full dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400
+{%- endblock class_select %}
+
+{% block ace_editor_row %}
+    <div class="mb-3">
+        {{ form_label(form) }}
+        {{- form_widget(form) -}}
+        {{ form_help(form) }}
+        {{ form_errors(form) }}
+    </div>
+{% endblock %}
+
+{% block ace_editor_widget %}
+    <div class="mt-1" {{ stimulus_controller('ace', {
+        readonly: form.vars.readOnly,
+        language: form.vars.language,
+        maxLines: form.vars.maxLines,
+        filename: form.vars.filename,
+    }) }}>
+        {% set attr = attr|merge({class: 'ace-hidden'}) %}
+        <input type="hidden" {{ stimulus_target('ace', 'input') }}
+                {{ block('widget_attributes') }}
+               value="{{ value }}"/>
+        <div class="w-full" {{ stimulus_target('ace', 'editor') }} ></div>
+    </div>
+{% endblock %}
+
+{% block froala_editor_widget %}
+    {% set attr = attr|merge({class: 'form-control', 'data-controller': 'fishbone--froala'}) %}
+    <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+{% endblock %}
+
+{% block tribute_widget %}
+    <div contenteditable="true" class="form-control" {{ block('widget_attributes') }}>{{ value|raw }}</div>
+    <input name="{{ full_name }}" data type="text" class="d-none"
+           {% if value is not empty %}value="{{ value }}" {% endif %}/>
+{% endblock %}
+
+{% block range_slider_widget %}
+    <div class="mx-5" {{ stimulus_controller('range', {start: value|replace({',': '.'})}) }}>
+        <input type="hidden" {{ stimulus_target('range', 'input') }} {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
+        <div class="w-full mt-11 mb-11" {{ stimulus_target('range', 'widget') }}></div>
+    </div>
+{% endblock range_slider_widget %}
+
+{% block poly_collection_row %}
+    {% set collectionForm = form %}
+    <div class="collection"
+            {{ stimulus_controller('polycollection', {collectionId: form.vars.id, allowAdd: form.vars.allow_add, allowDelete: form.vars.allow_delete}) }}
+    >
+
+        <div class="relative" {{ stimulus_controller('dropdown') }}>
+            <div>
+                <button type="button"
+                        {{ stimulus_action('dropdown', 'toggle', 'click')|stimulus_action('dropdown', 'hide', 'click@window') }}
+                        class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="hidden absolute origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                    {{ stimulus_target('dropdown', 'menu') }}
+            >
+                {% for name, type in types %}
+                    {% set form = prototypes[type] %}
+                    <button type="button" data-prototype="{{ block('polycollection_entry_row') | escape }}"
+                            class="block px-4 py-2 text-sm text-gray-700 add_item">
+                        {{ name }}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="items">
+            {% for form in collectionForm %}
+                {{ block('polycollection_entry_row') }}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block polycollection_entry_row %}
+    <div class="item">
+        {{ form_widget(form) }}
+    </div>
+{% endblock %}
+
+{% block switch_radio_widget %}
+    {% set attr = attr|merge({class: 'text-gray-900 bg-white border border-gray-200 rounded-lg sm:flex dark:bg-gray-700 dark:border-gray-600 dark:text-white'}) %}
+    <ul {{ block('widget_container_attributes') }}>
+        {%- for child in form %}
+            <li class="border-gray-200 dark:border-gray-600 {{ loop.index < form|length ? ' border-b sm:border-b-0 sm:border-r' : '' }}">
+                <div class="flex items-center px-3">
+                    {{- form_widget(child) -}}
+                    {{- form_label(child, null, {translation_domain: choice_translation_domain}) -}}
+                </div>
+            </li>
+        {% endfor -%}
+    </ul>
+{% endblock switch_radio_widget %}
+
+{%- block switch_radio_entry_widget -%}
+    {% set attr = attr|merge({class: 'w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500'}) %}
+    {%- set type = type|default('text') -%}
+    <input type="radio" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
+{%- endblock switch_radio_entry_widget -%}
+
+{%- block switch_radio_entry_label -%}
+    {% if label is not same as(false) -%}
+        {% set label_attr = label_attr|merge({class: 'py-2.5 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300'}) %}
+        {% if not compound -%}
+            {% set label_attr = label_attr|merge({'for': id}) %}
+        {%- endif -%}
+        {% if required -%}
+            {% set label_attr = label_attr|merge({'class': (label_attr.class|default('') ~ ' required')|trim}) %}
+        {%- endif -%}
+        <{{ element|default('label') }}{% if label_attr %}{% with { attr: label_attr } %}{{ block('attributes') }}{% endwith %}{% endif %}>
+        {{- block('form_label_content') -}}
+        </{{ element|default('label') }}>
+    {%- endif -%}
+{%- endblock switch_radio_entry_label -%}
+
+{% block _style_properties_widget %}
+
+<div {{ block('widget_container_attributes') }}>
+    {% set currentElement = '' %}
+    {% for child in form|filter(child => not child.rendered) %}
+        {% if currentElement != child.vars.value.label %}
+            {% if currentElement != '' %}
+                </div>
+                </div>
+            {% endif %}
+            {% set currentElement = child.vars.value.label %}
+
+            <div class="p-5 mb-6 font-medium text-gray-500 bg-white rounded-lg border border-gray-200 divide-y divide-gray-200 shadow dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:divide-gray-700">
+            <h4 class="mb-4 text-sm font-bold text-gray-900 uppercase dark:text-white">{{ child.vars.value.label|capitalize }}</h4>
+            <div class="pt-6 grid sm:grid-cols-2 gap-3">
+        {% endif %}
+        {{- form_widget(child) -}}
+    {% endfor %}
+    </div>
+    </div>
+    {{- form_rest(form) -}}
+    </div>
+{% endblock %}
+
+{% block _style_properties_entry_widget %}
+    <div class="items-center property">
+        {{ form_widget(form.key, {attr: {class: 'hidden ', 'data-key': form.children.key.vars.value }}) }}
+        {% if form.value is defined %}
+            {{ form_row(form.value, {row_class: 'mb-0'}) }}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block block_template_input_text_widget %}
+    <div class="w-full flex mb-2 mt-2 p-2 rounded-md bg-gray-100">
+        <div class="flex-1">{{ form_row(form.label) }}</div>
+        <div class="flex-shrink-0 mt-6 mb-3">
+            <button type="button"
+                    class="btn-collection-delete remove_item">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+    </div>
+    {{ form_rest(form) }}
+{% endblock %}
+
+{% block block_template_input_textarea_widget %}
+    <div class="w-full flex mb-2 mt-2 p-2 rounded-md bg-gray-100">
+        <div class="flex-1">{{ form_row(form.label) }}</div>
+        <div class="flex-shrink-0 mt-6 mb-3">
+            <button type="button"
+                    class="btn-collection-delete remove_item">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+    </div>
+    {{ form_rest(form) }}
+{% endblock %}
+
+{% block block_template_input_choice_widget %}
+    <div class="w-full flex mb-2 mt-2 p-2 rounded-md bg-gray-100">
+        <div class="flex-1">
+            {{ form_row(form.label) }}
+            {{ form_row(form.choices) }}
+        </div>
+        <div class="flex-shrink-0 mt-6 mb-3">
+            <button type="button"
+                    class="btn-collection-delete remove_item">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+    </div>
+    {{ form_rest(form) }}
+{% endblock %}

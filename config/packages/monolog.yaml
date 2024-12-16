@@ -1,0 +1,71 @@
+monolog:
+  channels:
+    - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+
+when@dev:
+  monolog:
+    handlers:
+      main:
+        type: stream
+        path: "%kernel.logs_dir%/%kernel.environment%.log"
+        action_level: warning
+        level:  warning
+        channels: [ "!event" ]
+        buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+      nested:
+        type: stream
+        path: "%kernel.logs_dir%/%kernel.environment%.log"
+        level: warning
+      # uncomment to get logging in your browser
+      # you may have to allow bigger header sizes in your Web server configuration
+      #firephp:
+      #    type: firephp
+      #    level: info
+      #chromephp:
+      #    type: chromephp
+      #    level: info
+      console:
+        type: console
+        process_psr_3_messages: false
+        channels: [ "!event", "!doctrine", "!console" ]
+      sentry:
+        type: sentry
+        level: !php/const Monolog\Logger::ERROR
+        hub_id: Sentry\State\HubInterface
+
+when@test:
+  monolog:
+    handlers:
+      main:
+        type: fingers_crossed
+        action_level: warning
+        handler: nested
+        excluded_http_codes: [ 404, 405 ]
+        channels: [ "!event" ]
+      nested:
+        type: stream
+        path: "%kernel.logs_dir%/%kernel.environment%.log"
+        level: warning
+
+when@prod:
+  monolog:
+    handlers:
+      main:
+        type: fingers_crossed
+        # 500 errors are logged at the critical level
+        action_level: warning
+        level: warning
+        # to also log 400 level errors (but not 404's):
+        # action_level: error
+        # excluded_http_codes: [404]
+        handler: streamed
+        excluded_http_codes: [ 400, 401, 403, 404, 405, 422 ]
+        buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+      streamed:
+        type: stream
+        path: "%kernel.logs_dir%/%kernel.environment%.log"
+        level: warning
+      sentry:
+        type: sentry
+        level: !php/const Monolog\Logger::ERROR
+        hub_id: Sentry\State\HubInterface

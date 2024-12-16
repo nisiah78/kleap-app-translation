@@ -1,0 +1,10 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    form_themes: ['@Flowbite/form/default.html.twig', 'form_fields.html.twig']
+    globals:
+        supported_locales: '%app.supported_locales%'
+        uploads_directory: '%app.uploads_directory%'
+
+when@test:
+    twig:
+        strict_variables: true

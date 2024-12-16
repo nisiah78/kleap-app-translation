@@ -1,0 +1,8 @@
+api_token:
+    path: /api/token
+    methods: ['POST']
+
+api_platform:
+    resource: .
+    type: api_platform
+    prefix: /api

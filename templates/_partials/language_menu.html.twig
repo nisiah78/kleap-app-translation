@@ -1,0 +1,29 @@
+<button type="button" data-dropdown-toggle="language-dropdown"
+        class="inline-flex items-center text-gray-900 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-2.5 py-2.5 dark:hover:text-white dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800">
+    <i class="flag-icon flag-icon-{{ app.request.locale }}"></i>
+    <span class="hidden lg:inline-flex">&nbsp;
+                    {{ app.request.locale|locale_name(app.request.locale)|u.title }}
+                    <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                        </span>
+</button>
+<!-- Dropdown -->
+<div class="hidden z-50 my-4 w-48 text-base list-none bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700"
+     id="language-dropdown">
+    <ul class="py-1" role="none">
+        {% for lang in supported_locales|split('|') %}
+            <li>
+                <a href="{{ path(app.current_route, app.current_route_parameters|merge({'_locale': lang})) }}"
+                   class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
+                   role="menuitem">
+                    <div class="inline-flex items-center">
+                        <i class="flag-icon flag-icon-{{ lang }}"></i>&nbsp;
+                        {{ lang|locale_name(app.request.locale)|u.title }}
+                    </div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

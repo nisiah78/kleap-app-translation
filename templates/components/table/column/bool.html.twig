@@ -1,0 +1,5 @@
+{% if attribute(row, column.name) %}
+    <span class="badge-success"><i class="fa-solid fa-fw fa-check"></i></span>
+{% else %}
+    <span class="badge-danger"><i class="fa-solid fa-fw fa-xmark"></i></span>
+{% endif %}
