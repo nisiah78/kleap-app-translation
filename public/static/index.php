@@ -436,10 +436,10 @@ require 'phpmailer/src/SMTP.php';
                             try {
                                 //Server settings
                                 $mail->isSMTP();                                      // Set mailer to use SMTP
-                                $mail->Host = 'mail.infomaniak.com';  // Specify main and backup SMTP servers
+                                $mail->Host = 'mail.example.com';  // Specify main and backup SMTP servers
                                 $mail->SMTPAuth = true;                               // Enable SMTP authentication
-                                $mail->Username = 'info@aesislabs.com';                 // SMTP username
-                                $mail->Password = 'XJ49bu24$37!';                           // SMTP password
+                                $mail->Username = '';                 // SMTP username
+                                $mail->Password = '';                           // SMTP password
                                 $mail->SMTPSecure = 'tls';                            // Enable TLS encryption, `ssl` also accepted
                                 $mail->Port = 587;                                    // TCP port to connect to
                                 $mail->CharSet = 'utf-8';
